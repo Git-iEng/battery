@@ -1,40 +1,49 @@
-# In iEngApp/urls.py
 from django.urls import path
 from . import views
-from .views import contact_section
-app_name = 'cmmsApp'
-from .views import request_demo_view
+
+app_name = "cmmsApp"
 
 urlpatterns = [
- # ...
-    path("request-download/", views.request_download, name="request_download"),
-    path("download/", views.download_file, name="download_file"),
-    path("thanks/", views.contact_thanks, name="contact_thanks"),
-      path("request-demo/", views.request_demo_view, name="request_demo"),
-    # path("contact-thanks/", views.thanks_view, name="contact_thanks"),  # if you add a separate thanks view for demo
-    path('', views.home, name='home'),
+    # Main pages
+    path("", views.home, name="home"),
+    path("about/", views.about, name="about"),
+    path("contact/", views.contact, name="contact"),
 
-    path('', views.home, name='home'),
-    path('about/', views.about, name='about'),
-   
+    # Submit Enquiry
+    path("request-demo/", views.request_demo_view, name="request_demo"),
 
-  path("sitemap.xml", views.sitemap, name="sitemap"), 
-   path("contact/", views.contact, name="contact"),
-    path('about/', views.about, name='about'),
-    # path('contacts/', views.contact_section, name='contact_section'),
-    path('contact/thanks/', views.contact_thanks, name='contact_thanks'),
-    
-    # More URLs
-     # --- NEW: consulting block form + helper ---
+    # CHANGE BY JYOTI - 12-Sep-2026
+    # Email OTP verification
+    path(
+        "api/contact/send-email-otp/",
+        views.send_email_otp,
+        name="send_email_otp",
+    ),
+    path(
+        "api/contact/verify-email-otp/",
+        views.verify_email_otp,
+        name="verify_email_otp",
+    ),
+
+    # Contact form and helpers
     path("contact/submit/", views.contact_block_submit, name="contact_submit"),
     path("contact/phone-info/", views.phone_info, name="phone_info"),
-    
     path("contact/country-list/", views.country_list, name="country_list"),
 
+    # Preserve existing Battery thanks URL
+    path("thanks/", views.contact_thanks, name="contact_thanks"),
 
+    # Keep old /contact/thanks/ links working without duplicate URL names
+    path(
+        "contact/thanks/",
+        views.contact_thanks,
+        name="contact_thanks_legacy",
+    ),
 
+    # Existing Battery document-download functions
+    path("request-download/", views.request_download, name="request_download"),
+    path("download/", views.download_file, name="download_file"),
 
-    path('contact/', views.contact, name='contact'),
-    
-
+    # Sitemap
+    path("sitemap.xml", views.sitemap, name="sitemap"),
 ]
